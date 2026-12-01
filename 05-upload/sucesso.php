@@ -2,8 +2,8 @@
     echo "Formulário enviado com sucesso!";
     if($_SERVER["REQUEST_METHOD"] == "POST") {
         echo "<p><strong>Nome:</strong> " . $_POST['nome'] . "</p>";
-        echo "<p><strong>Apelido:</strong> " . $_POST['idade'] . "</p>";
-        echo "<p><strong>Apelido:</strong> " . $_POST['localidade'] . "</p>";
+        echo "<p><strong>Idade:</strong> " . $_POST['idade'] . "</p>";
+        echo "<p><strong>Localidade:</strong> " . $_POST['localidade'] . "</p>";
         $tmp_name = $_FILES['cv']['tmp_name'];
         $cv_name = $_FILES['cv']['name'];
         $pasta = 'uploads/';

@@ -5,7 +5,7 @@
     foreach($cavalos as $c=>$v)
         {
             echo "$c ganhou com velocidade $v <br>";
-            $a++
+            $a++;
             if($a==4)
                 break;
         }
