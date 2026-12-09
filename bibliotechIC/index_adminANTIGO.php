@@ -1,0 +1,179 @@
+<?php
+session_start();
+$con="mysql:dbname=bibliotecaic;host=localhost";
+$user="root";
+$pass="";
+//criar a ligação
+$pdo=new PDO($con,$user,$pass);
+$livro_editar = null;
+if ($_SERVER["REQUEST_METHOD"]=="POST")
+ { //código para inserir  
+$codigo=$_POST["codigo"];
+$titulo=$_POST["titulo"];
+$autor=$_POST["autor"];
+if (isset($_POST["disponivel"]))
+    $disponivel=1;
+else
+    $disponivel=0;
+$capa="";
+if (isset($_FILES["capa"]))
+    {
+        $capa=basename($_FILES["capa"]["name"]);
+        move_uploaded_file($_FILES["capa"]["tmp_name"],"images/".$capa);
+    }
+$sql_insert="insert into livros(codigo,titulo,autor,disponivel,capa)
+ values ($codigo,'$titulo','$autor',$disponivel,'$capa')";
+ $res_insert=$pdo->query($sql_insert);
+ }
+
+// 2. CARREGAR DADOS PARA EDITAR (quando se clica no lápis)
+if (isset($_GET["editar"])) {
+    
+    $codigo_editar = $_GET["editar"];
+    $sql_editar = "SELECT * FROM livros WHERE codigo = $codigo_editar";
+    $res_editar = $pdo->query($sql_editar);
+    $livro_editar = $res_editar->fetch();
+}
+
+// 3. GUARDAR (INSERT) OU ATUALIZAR (UPDATE)
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $codigo = $_POST["codigo"];
+    $titulo = $_POST["titulo"];
+    $autor = $_POST["autor"];
+    $disponivel = isset($_POST["disponivel"]) ? 1 : 0;
+
+    // Se existir 'codigo_original', significa que estamos a EDITAR (UPDATE)
+    if (!empty($_POST["codigo_original"])) {
+        $codigo_original = $_POST["codigo_original"];
+        $sql_update = "UPDATE livros SET codigo = '$codigo', titulo = '$titulo', autor = '$autor', disponivel = $disponivel WHERE codigo = '$codigo_original'";
+        $pdo->query($sql_update);
+    }
+
+    header("Location: index_admin.php");
+    
+}
+
+
+
+
+//código para eliminar
+ if (isset($_GET["eliminar"]))
+ { $cod=$_GET["eliminar"];   
+$sql_delete="delete from livros where codigo=".$cod;
+$res_delete=$pdo->query($sql_delete);
+header("location:index_admin.php");
+ }
+ 
+//fazer consulta
+$sql="select * from livros";
+$resultados=$pdo->query($sql);
+?>
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <title>BiblioTech - Administração</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="css/biblioteca.css" type="text/css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+<div id="wrap">
+    <div id="header">
+        <h1 id="logo-text"><a href="index_admin.php"><i class="fa-solid fa-book-open-reader"></i>BiblioTech</a></h1>
+        <p id="slogan">Painel de Administração - Bem-vindo, <?php echo $_SESSION["nome"]?></p>
+        <div id="top-menu">
+            <h4><a href="logout.php"><i class="fa-solid fa-right-from-bracket"></i> TERMINAR SESSÃO</a></h4>
+        </div>
+    </div>
+    <div id="nav">
+        <ul>
+            <li id="current"><a href="index_admin.php"><i class="fa-solid fa-gauge"></i> Painel Admin</a></li>
+       
+        </ul>
+    </div>
+    <div id="content">
+        <div id="main">
+            <h2><a><i class="fa-solid fa-screwdriver-wrench"></i> GESTÃO DO ACERVO DE LIVROS</a></h2>
+
+            <div class="admin-form-box">
+                <h3>
+                    <i class="fa-solid fa-plus-circle"></i> Adicionar Novo Livro
+                </h3>
+                <form action="index_admin.php" method="POST" class="form-inline" enctype="multipart/form-data">
+                  <?php if ($livro_editar != null) { ?>
+            <input type="hidden" name="codigo_original" value="<?php echo $livro_editar['codigo']; ?>" disabled/>
+        <?php } ?>
+               
+               
+                <div class="form-row">
+                        <div class="form-group">
+                            <label for="codigo">Código:</label>
+                            <input type="text" id="codigo" name="codigo" placeholder="Código do livro"  value="<?php if ($livro_editar != null) echo $livro_editar['codigo'] ?>" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="titulo">Título do Livro:</label>
+                            <input type="text" id="titulo" name="titulo" placeholder="Título da obra"  value="<?php if ($livro_editar != null) echo $livro_editar['titulo'] ?>"   required />
+                        </div>
+                        <div class="form-group">
+                            <label for="autor">Autor:</label>
+                            <input type="text" id="autor" name="autor" placeholder="Nome do autor"  value="<?php if ($livro_editar != null) echo $livro_editar['autor'] ?>"  required />
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="disponivel value="<?php if ($livro_editar != null) echo $livro_editar['disponivel'] ?>"" value="1" checked />
+                            Disponível para requisição
+                        </label>
+                        <div class="form-group">
+                            <label for="autor">Capa:</label>
+                            <input type="file" id="capa" name="capa" placeholder="Capa"  value="<?php if ($livro_editar != null) echo $livro_editar['capa'] ?>"required />
+                        </div>
+
+                        <div>
+                            <button type="submit" class="btn-guardar">
+                                <i class="fa-solid fa-floppy-disk"></i> Guardar Livro
+                            
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <table id="table_list">
+                <tr>
+                    <th>Código</th>
+                    <th>Título do Livro</th>
+                    <th>Autor</th>
+                    <th>Estado</th>
+                    <th style="text-align: center;">Ações</th>
+                </tr>
+                <?php  foreach($resultados->fetchAll() as $linha)
+                    {echo "<tr>";
+                     echo "<td>".$linha["codigo"]."</td>";
+                      echo "<td>".$linha["titulo"]."</td>";
+                       echo "<td>".$linha["autor"]."</td>";
+                       if($linha["disponivel"]==1)
+                        $d='<i class="fa-solid fa-circle-check" style="color: #16a34a;"></i> Disponível';
+                       else
+                        $d='<i class="fa-solid fa-circle-xmark" style="color: #ff0000;"></i> Indisponível'; 
+                       echo '<td>'.$d."</td>";
+                    ?>
+                    <td style="text-align: center;">
+                        <a href="index_admin.php?editar=<?php  echo $linha["codigo"] ?>" class="btn-acao editar" title="Editar">
+                            <i class="fa-solid fa-pen"></i>
+                        </a>
+                        <a href="index_admin.php?eliminar=<?php  echo $linha["codigo"] ?>"  class="btn-acao eliminar" title="Eliminar" onclick="return confirm('Tem a certeza que pretende eliminar este livro?');">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                <?php echo "</tr>";
+                    } ?>
+            </table>
+        </div>
+    </div>
+    <div id="footer">
+        <p>&copy; 2026 BIBLIOTECH - Administração</p>
+    </div>
+</div>
+</body>
+</html>

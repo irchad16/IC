@@ -1,0 +1,249 @@
+/* Reset e Configurações Gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    color: #334155;
+    line-height: 1.6;
+}
+
+/* Contentor Principal */
+#wrap {
+    width: 960px;
+    margin: 30px auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* Cabeçalho */
+#header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 30px 40px;
+    position: relative;
+}
+
+#logo-text a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#logo-text i {
+    color: #f59e0b; /* Ícone em destaque âmbar */
+    margin-right: 10px;
+}
+
+#slogan {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* Botão Área de Cliente / Leitor */
+#top-menu {
+    position: absolute;
+    top: 35px;
+    right: 40px;
+}
+
+#top-menu h4 a {
+    background-color: #f59e0b;
+    color: #0f172a;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+}
+
+#top-menu h4 a:hover {
+    background-color: #d97706;
+    color: #ffffff;
+}
+
+/* Menu de Navegação */
+#nav {
+    background-color: #1e293b;
+    padding: 0 40px;
+}
+
+#nav ul {
+    list-style: none;
+    display: flex;
+}
+
+#nav ul li a {
+    display: block;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 15px 22px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#nav ul li a i {
+    margin-right: 8px;
+    color: #94a3b8;
+}
+
+#nav ul li a:hover,
+#nav ul li#current a {
+    background-color: #0284c7;
+    color: #ffffff;
+}
+
+#nav ul li a:hover i,
+#nav ul li#current a i {
+    color: #ffffff;
+}
+
+/* Área de Conteúdo */
+#content {
+    padding: 40px;
+    min-height: 320px;
+    display: flex;
+    justify-content: space-between;
+}
+
+#main {
+    width: 100%;
+}
+
+#main h2 a {
+    color: #0f172a;
+    text-decoration: none;
+    font-size: 24px;
+    border-bottom: 3px solid #f59e0b;
+    padding-bottom: 5px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+#main h3 {
+    color: #0284c7;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+#main p {
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+/* Estilização da Tabela (Catálogo PHP) */
+#table_list {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+#table_list th {
+    background-color: #1e3a8a;
+    color: #ffffff;
+    text-align: left;
+    padding: 12px 15px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#table_list td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+#table_list tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+#table_list tr:hover {
+    background-color: #e0f2fe;
+}
+
+/* Rodapé */
+#footer {
+    background-color: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
+/* Formulário de Login */
+.login-box {
+    max-width: 420px;
+    margin: 10px auto;
+    background-color: #f8fafc;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #0284c7;
+}
+
+.btn-login {
+    width: 100%;
+    background-color: #1e3a8a;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-login:hover {
+    background-color: #0284c7;
+}
+
+.alerta-erro {
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    border-left: 4px solid #dc2626;
+}
